@@ -6,6 +6,7 @@ Built with [Arc Studio](https://studio.arc.io)
 
 ## What you can do
 
+- Start from a home page that explains the app, its limits, fees, safeguards and what is live versus simulated.
 - See your live USDC balance and recent transfers.
 - Send USDC to another wallet, with a first-payment warning and spending limits.
 - Create merchant payment links that customers open to pay you, and see incoming payments.

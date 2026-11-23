@@ -3,10 +3,16 @@ import { Wallet } from 'lucide-react'
 import { NetworkArc } from '@web3icons/react'
 import { CHAIN_NAME, shortAddr } from '@/lib/chain'
 
-export function Header() {
+export function Header({ onHome }: { onHome?: () => void }) {
   return (
     <header className="flex items-center justify-between gap-3 pb-5 pt-2">
-      <div className="flex items-center gap-2.5">
+      <button
+        type="button"
+        onClick={onHome}
+        disabled={!onHome}
+        aria-label="Back to home"
+        className="flex min-h-[44px] items-center gap-2.5 text-left disabled:cursor-default"
+      >
         <div className="flex size-9 items-center justify-center rounded-xl" style={{ background: 'var(--accent)' }}>
           <span className="display text-lg font-bold text-white">M</span>
         </div>
@@ -18,7 +24,7 @@ export function Header() {
             <NetworkArc variant="branded" size={12} /> {CHAIN_NAME}
           </div>
         </div>
-      </div>
+      </button>
       <ConnectKitButton.Custom>
         {({ isConnected, show, address }) => (
           <button

@@ -8,6 +8,7 @@ import { SendPanel } from '@/components/SendPanel'
 import { MerchantPanel } from '@/components/MerchantPanel'
 import { ConvertPanel } from '@/components/ConvertPanel'
 import { PayPage } from '@/components/PayPage'
+import { Home } from '@/components/home/Home'
 import { usePolicy } from '@/hooks/usePolicy'
 
 type Tab = 'wallet' | 'send' | 'merchant' | 'convert'
@@ -21,14 +22,26 @@ const TABS: Array<{ id: Tab; label: string; icon: typeof Wallet }> = [
 
 export default function App() {
   const [tab, setTab] = useState<Tab>('wallet')
-  const policy = usePolicy()
   const isPayRoute = window.location.pathname === '/pay'
+  const [screen, setScreen] = useState<'home' | 'app'>(isPayRoute ? 'app' : 'home')
+  const policy = usePolicy()
   const lastReceipt = policy.receipts[0]?.hash
+
+  if (screen === 'home') {
+    return (
+      <Home
+        open={(next: Tab) => {
+          setTab(next)
+          setScreen('app')
+          window.scrollTo({ top: 0 })
+        }}
+      />
+    )
+  }
 
   return (
     <div className="mx-auto min-h-dvh w-full max-w-md px-4 pb-24 pt-4">
-      <Header />
-
+      <Header onHome={isPayRoute ? undefined : () => setScreen('home')} />
       {isPayRoute ? (
         <PayPage policy={policy} />
       ) : (
